@@ -24,7 +24,7 @@ class GroupChatEngine(private val client: DeepSeekClient) {
         val replies = mutableListOf<GroupReply>()
 
         members.forEach { character ->
-            onSpeaking(character.name)
+            withContext(Dispatchers.Main) { onSpeaking(character.name) }
             val activated = LorebookEngine.activate(globalLore + character.loreEntries, userMessage)
             val prompt = buildString {
                 append(character.toPrompt())
